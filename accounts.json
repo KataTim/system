@@ -1,30 +1,6 @@
 {
   "users": [
     {
-      "username": "researcher_01",
-      "name": "研究员 陈",
-      "key": "K9X2-M7BQ-W4V8",
-      "level": "basic"
-    },
-    {
-      "username": "researcher_02",
-      "name": "研究员 林",
-      "key": "N5H2-G9TE-R1A6",
-      "level": "basic"
-    },
-    {
-      "username": "observer_03",
-      "name": "观察员 张",
-      "key": "X3P7-Y8LM-Q2C5",
-      "level": "basic"
-    },
-    {
-      "username": "111",
-      "name": "未知",
-      "key": "5923-PYHT-9YQ9",
-      "level": "basic"
-    },
-    {
       "username": "flex",
       "name": "费莱",
       "key": "003-TJCQ-BCH8-BQP2-PMV7",
