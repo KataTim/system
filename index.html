@@ -23,13 +23,11 @@
             --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
             --font-serif: 'Noto Serif SC', 'SimSun', 'STSong', serif;
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             background: var(--bg-deep);
             color: var(--text-primary);
@@ -39,8 +37,6 @@
             cursor: default;
             -webkit-font-smoothing: antialiased;
         }
-
-        /* 粒子背景 */
         #particles-canvas {
             position: fixed;
             top: 0;
@@ -51,8 +47,6 @@
             pointer-events: none;
             opacity: 0.55;
         }
-
-        /* 扫描线覆盖 */
         .scanlines {
             position: fixed;
             top: 0;
@@ -68,8 +62,6 @@
                     rgba(0, 0, 0, 0.03) 4px);
             opacity: 0.4;
         }
-
-        /* 主容器 */
         .main-container {
             position: relative;
             z-index: 10;
@@ -79,8 +71,6 @@
             min-height: 100vh;
             padding: 20px;
         }
-
-        /* 卡片面板 */
         .panel {
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
@@ -95,12 +85,9 @@
             position: relative;
             transition: all 0.4s ease;
         }
-
         .panel.expanded {
             max-width: 820px;
         }
-
-        /* 顶部八卦装饰 */
         .bagua-decor {
             text-align: center;
             margin-bottom: 24px;
@@ -111,18 +98,11 @@
             user-select: none;
             animation: subtlePulse 3s ease-in-out infinite;
         }
-
         @keyframes subtlePulse {
             0%,
-            100% {
-                opacity: 0.4;
-            }
-            50% {
-                opacity: 0.7;
-            }
+            100% { opacity: 0.4; }
+            50% { opacity: 0.7; }
         }
-
-        /* 标题 */
         .system-title {
             text-align: center;
             margin-bottom: 6px;
@@ -134,7 +114,6 @@
             user-select: none;
             text-shadow: 0 0 40px rgba(200, 160, 80, 0.3);
         }
-
         .system-subtitle {
             text-align: center;
             font-size: 0.75em;
@@ -144,8 +123,6 @@
             user-select: none;
             font-family: var(--font-mono);
         }
-
-        /* 分隔线 */
         .divider {
             border: none;
             border-top: 1px solid var(--border-subtle);
@@ -163,8 +140,6 @@
             color: var(--accent-dim);
             font-size: 10px;
         }
-
-        /* 输入组 */
         .input-group {
             margin-bottom: 18px;
         }
@@ -195,12 +170,6 @@
             box-shadow: 0 0 20px rgba(180, 130, 60, 0.15), 0 0 0 1px rgba(180, 130, 60, 0.2);
             background: #1f222d;
         }
-        .input-group input::placeholder {
-            color: #4a4d58;
-            letter-spacing: 1px;
-        }
-
-        /* 按钮 */
         .btn {
             display: inline-block;
             padding: 12px 28px;
@@ -249,16 +218,6 @@
             letter-spacing: 1px;
             border-radius: 3px;
         }
-        .btn-danger {
-            background: transparent;
-            border-color: #6b3030;
-            color: #c87070;
-        }
-        .btn-danger:hover {
-            background: rgba(160, 50, 50, 0.15);
-            border-color: #a04040;
-            box-shadow: 0 0 20px rgba(180, 50, 50, 0.2);
-        }
         .btn-back {
             background: transparent;
             border-color: var(--border-subtle);
@@ -269,8 +228,6 @@
             color: #ccc;
             background: rgba(255, 255, 255, 0.03);
         }
-
-        /* 消息提示 */
         .message {
             padding: 12px 16px;
             border-radius: 4px;
@@ -298,8 +255,6 @@
             border: 1px solid rgba(180, 150, 60, 0.3);
             color: #c9a96e;
         }
-
-        /* 邮件链接 */
         .mail-link {
             color: #c97070;
             text-decoration: none;
@@ -312,8 +267,6 @@
             border-bottom-color: #f09090;
             text-shadow: 0 0 10px rgba(200, 80, 80, 0.5);
         }
-
-        /* 模态框覆盖 */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -331,12 +284,8 @@
             display: none;
         }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         .modal-panel {
             background: #15171f;
@@ -350,14 +299,8 @@
             animation: slideUp 0.35s ease;
         }
         @keyframes slideUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         .modal-panel .modal-title {
             text-align: center;
@@ -382,8 +325,6 @@
         .modal-panel .close-btn:hover {
             color: #ccc;
         }
-
-        /* 文档列表 */
         .doc-list-container {
             display: none;
             margin-top: 20px;
@@ -455,8 +396,6 @@
             color: #80a880;
             border: 1px solid rgba(100, 140, 100, 0.3);
         }
-
-        /* 文档详情 */
         .doc-detail-view {
             display: none;
             animation: fadeIn 0.4s ease;
@@ -479,18 +418,6 @@
             white-space: pre-wrap;
             font-size: 0.9em;
         }
-        .doc-detail-content::-webkit-scrollbar {
-            width: 5px;
-        }
-        .doc-detail-content::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .doc-detail-content::-webkit-scrollbar-thumb {
-            background: #2a2d36;
-            border-radius: 3px;
-        }
-
-        /* 无权限页面 */
         .no-access-view {
             display: none;
             text-align: center;
@@ -503,10 +430,7 @@
             font-size: 4em;
             margin-bottom: 16px;
             opacity: 0.6;
-            user-select: none;
         }
-
-        /* 用户信息条 */
         .user-info-bar {
             display: none;
             justify-content: space-between;
@@ -524,7 +448,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-        .user-info-bar .level-badge {
+        .level-badge {
             padding: 3px 10px;
             border-radius: 2px;
             font-size: 0.85em;
@@ -540,51 +464,19 @@
             color: #d4b860;
             border: 1px solid #6b5530;
         }
-
-        /* 响应式 */
         @media (max-width: 600px) {
-            .panel {
-                padding: 28px 18px;
-                border-radius: 4px;
-            }
-            .system-title {
-                font-size: 1.3em;
-                letter-spacing: 2px;
-            }
-            .system-subtitle {
-                font-size: 0.65em;
-                letter-spacing: 2px;
-            }
-            .bagua-decor {
-                font-size: 20px;
-                letter-spacing: 5px;
-            }
-            .doc-card .doc-classification {
-                position: static;
-                transform: none;
-                display: inline-block;
-                margin-top: 6px;
-            }
-            .modal-panel {
-                padding: 24px 16px;
-            }
+            .panel { padding: 28px 18px; }
+            .system-title { font-size: 1.3em; }
         }
     </style>
 </head>
 <body>
-
-    <!-- 粒子背景 -->
     <canvas id="particles-canvas"></canvas>
-    <!-- 扫描线 -->
     <div class="scanlines"></div>
 
-    <!-- 主容器 -->
     <div class="main-container" id="mainContainer">
         <div class="panel" id="mainPanel">
-            <!-- 八卦装饰 -->
             <div class="bagua-decor">☰ ☷ ☵ ☲ ☳ ☴ ☶ ☱</div>
-
-            <!-- 系统标题 -->
             <div class="system-title">Kata Tim System</div>
             <div class="system-subtitle">· 内部研究档案 · 灵魂数字化项目 ·</div>
 
@@ -677,8 +569,17 @@
     </div>
 
     <script>
+        // ==================== SHA-256 哈希函数 ====================
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            return hashHex;
+        }
+
         // ==================== 全局状态 ====================
-        let currentUser = null; // null | { username, level, name }
+        let currentUser = null;
         let allDocuments = [];
         let allAccounts = [];
         let currentDocId = null;
@@ -772,48 +673,44 @@
 
         // ==================== 工具函数 ====================
         function showLoginMessage(msg, type) {
-    const el = document.getElementById('loginMessage');
-    el.innerHTML = msg;  // 改为 innerHTML
-    el.className = 'message ' + type;
-}
-
-function showAdvMessage(msg, type) {
-    const el = document.getElementById('advMessage');
-    el.innerHTML = msg;  // 改为 innerHTML
-    el.className = 'message ' + type;
-}
-
+            const el = document.getElementById('loginMessage');
+            el.innerHTML = msg;
+            el.className = 'message ' + type;
+        }
+        function showAdvMessage(msg, type) {
+            const el = document.getElementById('advMessage');
+            el.innerHTML = msg;
+            el.className = 'message ' + type;
+        }
         function clearLoginMessage() {
             const el = document.getElementById('loginMessage');
             el.className = 'message';
-            el.textContent = '';
+            el.innerHTML = '';
         }
-
         function clearAdvMessage() {
             const el = document.getElementById('advMessage');
             el.className = 'message';
-            el.textContent = '';
+            el.innerHTML = '';
         }
 
-        // 普通密钥格式验证 (三段式: XXXX-XXXX-XXXX)
+        // 格式验证
         function isValidBasicKeyFormat(key) {
             return /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key);
         }
-
-        // 高级密钥格式验证 (五段式: XXX-XXXX-XXXX-XXXX-XXXX)
         function isValidAdvancedKeyFormat(key) {
             return /^[A-Z0-9]{3,4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key);
         }
 
-        // 在账号列表中查找匹配
-        function findAccount(username, key) {
+        // 在账号列表中查找匹配 (对比哈希)
+        async function findAccount(username, inputKey) {
+            const inputHash = await sha256(inputKey);
             return allAccounts.find(
-                acc => acc.username.toLowerCase() === username.toLowerCase() && acc.key === key
+                acc => acc.username.toLowerCase() === username.toLowerCase() && acc.key === inputHash
             );
         }
 
         // ==================== 登录逻辑 ====================
-        function handleLogin() {
+        async function handleLogin() {
             clearLoginMessage();
             const username = document.getElementById('username').value.trim();
             const key = document.getElementById('accessKey').value.trim();
@@ -823,16 +720,14 @@ function showAdvMessage(msg, type) {
                 return;
             }
 
-            // 检查是否是高级密钥格式（五段式）在普通登录中使用
             if (isValidAdvancedKeyFormat(key) && !isValidBasicKeyFormat(key)) {
                 showLoginMessage('检测到高级密钥格式。请点击下方「密钥协议」按钮使用高级授权通道。', 'info');
                 return;
             }
 
-            const account = findAccount(username, key);
+            const account = await findAccount(username, key);
 
             if (!account) {
-                // 密钥无效
                 const mailtoLink =
                     `mailto:kata.tim.sys@gmail.com?subject=密钥验证失败 - 请求协助&body=您好，%0A%0A我在尝试登录 Kata Tim System 时遇到密钥验证失败。%0A%0A用户名：${encodeURIComponent(username)}%0A使用的密钥：${encodeURIComponent(key)}%0A%0A请协助解决。%0A%0A---%0A此邮件来自 Kata Tim System 登录页面`;
                 showLoginMessage(
@@ -843,18 +738,15 @@ function showAdvMessage(msg, type) {
                 return;
             }
 
-            // 登录成功
             currentUser = {
                 username: account.username,
                 level: account.level,
                 name: account.name || account.username
             };
             updateUIForLoggedInUser();
-            showLoginMessage('', '');
-            clearLoginMessage();
         }
 
-        function handleAdvancedLogin() {
+        async function handleAdvancedLogin() {
             clearAdvMessage();
             const username = document.getElementById('advUsername').value.trim();
             const key = document.getElementById('advKey').value.trim();
@@ -869,7 +761,7 @@ function showAdvMessage(msg, type) {
                 return;
             }
 
-            const account = findAccount(username, key);
+            const account = await findAccount(username, key);
 
             if (!account) {
                 const mailtoLink =
@@ -887,7 +779,6 @@ function showAdvMessage(msg, type) {
                 return;
             }
 
-            // 高级登录成功
             currentUser = {
                 username: account.username,
                 level: account.level,
@@ -895,7 +786,6 @@ function showAdvMessage(msg, type) {
             };
             closeProtocolModal();
             updateUIForLoggedInUser();
-            clearLoginMessage();
         }
 
         // ==================== UI更新 ====================
@@ -907,10 +797,7 @@ function showAdvMessage(msg, type) {
             const docDetailView = document.getElementById('docDetailView');
             const mainPanel = document.getElementById('mainPanel');
 
-            // 隐藏登录表单
             loginForm.style.display = 'none';
-
-            // 显示用户信息条
             userInfoBar.classList.add('visible');
             document.getElementById('userDisplayName').textContent =
                 `👤 ${currentUser.name} (${currentUser.username})`;
@@ -918,26 +805,20 @@ function showAdvMessage(msg, type) {
             if (currentUser.level === 'advanced') {
                 badge.textContent = '高级授权';
                 badge.className = 'level-badge badge-advanced';
-            } else {
-                badge.textContent = '普通授权';
-                badge.className = 'level-badge badge-basic';
-            }
-
-            // 根据级别显示不同内容
-            if (currentUser.level === 'advanced') {
                 noAccessView.classList.remove('visible');
                 docDetailView.classList.remove('visible');
                 docListView.classList.add('visible');
                 mainPanel.classList.add('expanded');
                 renderDocList();
             } else {
+                badge.textContent = '普通授权';
+                badge.className = 'level-badge badge-basic';
                 docListView.classList.remove('visible');
                 docDetailView.classList.remove('visible');
                 noAccessView.classList.add('visible');
                 mainPanel.classList.remove('expanded');
             }
 
-            // 存储到sessionStorage
             sessionStorage.setItem('kts_user', JSON.stringify(currentUser));
         }
 
@@ -965,8 +846,7 @@ function showAdvMessage(msg, type) {
         function renderDocList() {
             const container = document.getElementById('docListInner');
             if (!allDocuments.length) {
-                container.innerHTML =
-                    '<p style="text-align:center;color:var(--text-secondary);padding:30px;">暂无档案数据。</p>';
+                container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:30px;">暂无档案数据。</p>';
                 return;
             }
             let html = '';
@@ -1029,37 +909,27 @@ function showAdvMessage(msg, type) {
             document.getElementById('advUsername').value = '';
             document.getElementById('advKey').value = '';
             clearAdvMessage();
-            // 如果已登录普通账号，预填用户名
             if (currentUser && currentUser.level === 'basic') {
                 document.getElementById('advUsername').value = currentUser.username;
             }
-            setTimeout(() => {
-                document.getElementById('advUsername').focus();
-            }, 200);
+            setTimeout(() => document.getElementById('advUsername').focus(), 200);
         }
-
         function closeProtocolModal() {
             document.getElementById('protocolModal').classList.add('hidden');
             clearAdvMessage();
         }
-
-        // 点击模态框外部关闭
         document.getElementById('protocolModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeProtocolModal();
-            }
+            if (e.target === this) closeProtocolModal();
         });
 
         // 键盘事件
         document.addEventListener('keydown', function(e) {
-            // ESC关闭模态框
             if (e.key === 'Escape') {
                 const modal = document.getElementById('protocolModal');
                 if (!modal.classList.contains('hidden')) {
                     closeProtocolModal();
                 }
             }
-            // Enter键提交
             if (e.key === 'Enter') {
                 const modal = document.getElementById('protocolModal');
                 if (!modal.classList.contains('hidden')) {
@@ -1074,14 +944,10 @@ function showAdvMessage(msg, type) {
         async function init() {
             await loadJSONFiles();
 
-            // 检查sessionStorage中是否有已登录用户
             const savedUser = sessionStorage.getItem('kts_user');
             if (savedUser) {
                 try {
                     const parsed = JSON.parse(savedUser);
-                    // 在账号列表中验证该用户是否仍然有效
-                    const account = findAccount(parsed.username,
-                        ''); // 无法获取完整密钥，用宽松验证
                     const fullAccount = allAccounts.find(
                         acc => acc.username.toLowerCase() === parsed.username.toLowerCase() &&
                             acc.level === parsed.level
@@ -1100,22 +966,18 @@ function showAdvMessage(msg, type) {
                 }
             }
 
-            // 默认显示登录界面
             document.getElementById('loginForm').style.display = 'block';
         }
 
-        // 启动
         init();
 
         console.log(`
         ╔══════════════════════════════════════╗
         ║   Kata Tim System - 内部研究档案    ║
         ║   灵魂数字化项目 · 道法科技融合     ║
-        ║   GitHub部署版本 v2.1              ║
+        ║   GitHub部署版本 (SHA-256 加密)     ║
         ╚══════════════════════════════════════╝
-        提示：在控制台输入以下内容查看演示账号（仅供测试）：
-        > console.log('普通账号: researcher_01 / K9X2-M7BQ-W4V8');
-        > console.log('高级账号: admin_sys / 003-5KUG-KB2Z-5XNF-3DJS');
+        提示：所有密钥已替换为哈希值，请确保 accounts.json 中存储的是 SHA-256 哈希。
         `);
     </script>
 </body>
