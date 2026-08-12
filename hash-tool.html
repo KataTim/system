@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTS · 密钥哈希生成器</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --panel: #111318;
+            --text: #c9ccd4;
+            --accent: #c9a96e;
+            --font-mono: 'Courier New', monospace;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-mono);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: var(--panel);
+            padding: 36px;
+            border-radius: 8px;
+            width: 520px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+        }
+        h2 {
+            text-align: center;
+            color: var(--accent);
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            margin: 16px 0 6px;
+            letter-spacing: 1px;
+            color: #8b8f9a;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1d25;
+            border: 1px solid #2a2d36;
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            border-radius: 4px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: rgba(201,169,110,0.1);
+            box-shadow: 0 0 20px rgba(201,169,110,0.2);
+        }
+        .result {
+            margin-top: 20px;
+            background: #1a1d25;
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid #2a2d36;
+            word-break: break-all;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔑 密钥 → SHA-256 哈希</h2>
+        <label for="plainKey">输入明文密钥</label>
+        <input type="text" id="plainKey" placeholder="例如：K9X2-M7BQ-W4V8 或 003-5KUG-KB2Z-5XNF-3DJS">
+        <button onclick="generateHash()">生成哈希</button>
+        <div id="resultBox" class="result hidden">
+            <strong style="color:#c9a96e;">SHA-256 哈希：</strong><br>
+            <span id="hashOutput" style="font-size:0.85em;"></span>
+        </div>
+        <p style="margin-top:20px; font-size:0.7em; color:#666; text-align:center;">
+            复制此哈希值，填入 accounts.json 中对应账户的 "key" 字段。
+        </p>
+    </div>
+
+    <script>
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function generateHash() {
+            const plainKey = document.getElementById('plainKey').value.trim();
+            if (!plainKey) return alert('请输入密钥');
+            const hash = await sha256(plainKey);
+            document.getElementById('hashOutput').textContent = hash;
+            document.getElementById('resultBox').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
