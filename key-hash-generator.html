@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>密鑰產生器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0F14;
+    --card:#161922;
+    --card-2:#12141b;
+    --border:#262B38;
+    --text:#E8EAF0;
+    --text-dim:#8B93A7;
+    --accent-key:#7C6FFF;
+    --accent-key-dim:#7C6FFF33;
+    --accent-hash:#2DD9B8;
+    --accent-hash-dim:#2DD9B833;
+    --c-upper:#7C6FFF;
+    --c-lower:#5B8DEF;
+    --c-digit:#2DD9B8;
+    --c-symbol:#F2B705;
+    --danger:#F2716B;
+    --radius:14px;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Sora', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 16px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .wrap{ width:100%; max-width:440px; }
+
+  header{ margin-bottom:22px; }
+  .eyebrow{
+    margin:0 0 6px;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent-hash);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  h1{ margin:0; font-size:22px; font-weight:700; letter-spacing:-.01em; }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 14px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+
+  .row-between{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+  #lengthVal{ color:var(--accent-key); font-weight:600; }
+
+  input[type="range"]{
+    width:100%;
+    accent-color:var(--accent-key);
+    margin-bottom:14px;
+  }
+
+  .checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    color:var(--text-dim);
+    margin-bottom:16px;
+    cursor:pointer;
+  }
+  .checkbox-row input{ accent-color:var(--accent-key); width:15px; height:15px; }
+
+  .btn-primary, .btn-secondary{
+    width:100%;
+    border:none;
+    border-radius:10px;
+    padding:12px 16px;
+    font-family:'Sora', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity .15s ease, transform .1s ease;
+  }
+  .btn-primary{
+    background:var(--accent-key);
+    color:#0D0F14;
+    margin-bottom:16px;
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-primary:active, .btn-secondary:active{ transform:scale(.985); }
+  .btn-primary:hover{ opacity:.9; }
+  .btn-secondary:hover{ border-color:var(--accent-hash); color:var(--accent-hash); }
+
+  .key-display{
+    background:var(--card-2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px;
+    font-size:19px;
+    font-weight:500;
+    letter-spacing:.04em;
+    word-break:break-all;
+    line-height:1.5;
+    margin-bottom:10px;
+    min-height:28px;
+  }
+
+  .composition{
+    display:flex;
+    height:8px;
+    border-radius:4px;
+    overflow:hidden;
+    margin:16px 0 8px;
+    background:var(--card-2);
+  }
+  .composition div{ height:100%; transition:width .3s ease; }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 14px;
+    font-size:11px;
+    color:var(--text-dim);
+    margin-bottom:4px;
+  }
+  .legend span{ display:inline-flex; align-items:center; gap:5px; }
+  .dot{ width:7px; height:7px; border-radius:50%; display:inline-block; }
+
+  .entropy{
+    font-size:12px;
+    color:var(--text-dim);
+    margin:10px 0 0;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .hash-row{
+    border-top:1px solid var(--border);
+    padding:12px 0;
+  }
+  .hash-row:first-child{ border-top:none; padding-top:0; }
+  .hash-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+  }
+  .algo-badge{
+    font-size:11px;
+    font-weight:600;
+    color:var(--accent-hash);
+    background:var(--accent-hash-dim);
+    padding:2px 8px;
+    border-radius:5px;
+    letter-spacing:.03em;
+  }
+  .algo-badge.legacy{ color:var(--danger); background:#F2716B26; }
+  .copy-btn{
+    background:none;
+    border:none;
+    color:var(--text-dim);
+    font-size:11px;
+    cursor:pointer;
+    font-family:'Sora', sans-serif;
+    padding:2px 4px;
+  }
+  .copy-btn:hover{ color:var(--accent-hash); }
+  .hash-value{
+    font-size:12.5px;
+    color:var(--text);
+    word-break:break-all;
+    line-height:1.6;
+    opacity:.9;
+  }
+
+  textarea{
+    width:100%;
+    background:var(--card-2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--text);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:12px;
+    min-height:70px;
+    resize:vertical;
+    margin-bottom:12px;
+  }
+  textarea::placeholder{ color:var(--text-dim); }
+  textarea:focus, input:focus, button:focus{
+    outline:2px solid var(--accent-hash);
+    outline-offset:1px;
+  }
+
+  .empty-hint{
+    font-size:12px;
+    color:var(--text-dim);
+    font-style:normal;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .composition div, .btn-primary, .btn-secondary{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">本地端產生・不會上傳伺服器</p>
+    <h1>密鑰產生器</h1>
+  </header>
+
+  <section class="card">
+    <div class="row-between">
+      <label for="length">長度</label>
+      <span id="lengthVal" class="mono">12</span>
+    </div>
+    <input type="range" id="length" min="8" max="64" value="12" />
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="excludeAmbiguous" />
+      排除易混淆字元（l 1 I O 0 o）
+    </label>
+
+    <button class="btn-primary" id="generateBtn">產生新密鑰</button>
+
+    <div class="key-display mono" id="keyDisplay"></div>
+    <button class="btn-secondary" id="copyKeyBtn">複製密鑰</button>
+
+    <div class="composition" id="composition"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--c-upper)"></i>大寫</span>
+      <span><i class="dot" style="background:var(--c-lower)"></i>小寫</span>
+      <span><i class="dot" style="background:var(--c-digit)"></i>數字</span>
+      <span><i class="dot" style="background:var(--c-symbol)"></i>符號</span>
+    </div>
+    <p class="entropy" id="entropyLabel"></p>
+  </section>
+
+  <section class="card">
+    <h2>雜湊值（目前密鑰）</h2>
+    <div id="hashList"></div>
+  </section>
+
+  <section class="card">
+    <h2>自訂文字雜湊</h2>
+    <textarea id="customText" placeholder="輸入任意文字來計算雜湊值..."></textarea>
+    <button class="btn-secondary" id="hashCustomBtn">計算雜湊</button>
+    <div id="customHashList" style="margin-top:12px;"></div>
+  </section>
+
+</div>
+
+<script>
+const SETS = {
+  upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  lower: 'abcdefghijklmnopqrstuvwxyz',
+  digit: '0123456789',
+  symbol: '!@#$%^&*()-_=+[]{};:,.<>/?~'
+};
+const AMBIGUOUS = 'Il1O0o';
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function activeSets(excludeAmbiguous){
+  const clean = s => excludeAmbiguous ? [...s].filter(c => !AMBIGUOUS.includes(c)).join('') : s;
+  return {
+    upper: clean(SETS.upper),
+    lower: clean(SETS.lower),
+    digit: clean(SETS.digit),
+    symbol: SETS.symbol // symbols aren't affected by the ambiguous-letter filter
+  };
+}
+
+function secureRandomInt(max){
+  // unbiased, since all our pools are well under 256
+  const limit = 256 - (256 % max);
+  let byte;
+  do {
+    byte = crypto.getRandomValues(new Uint8Array(1))[0];
+  } while (byte >= limit);
+  return byte % max;
+}
+
+function pick(str){ return str[secureRandomInt(str.length)]; }
+
+function generateKey(length, excludeAmbiguous){
+  const sets = activeSets(excludeAmbiguous);
+  const categories = Object.values(sets);
+  const pool = categories.join('');
+
+  let chars = categories.map(pick); // guarantee one of each category
+  for (let i = chars.length; i < length; i++){
+    chars.push(pick(pool));
+  }
+  // secure Fisher-Yates shuffle
+  for (let i = chars.length - 1; i > 0; i--){
+    const j = secureRandomInt(i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return { key: chars.join(''), poolSize: pool.length };
+}
+
+function classify(ch){
+  if (SETS.upper.includes(ch)) return 'upper';
+  if (SETS.lower.includes(ch)) return 'lower';
+  if (SETS.digit.includes(ch)) return 'digit';
+  return 'symbol';
+}
+
+function renderComposition(key){
+  const counts = { upper:0, lower:0, digit:0, symbol:0 };
+  for (const ch of key) counts[classify(ch)]++;
+  const colors = { upper:'var(--c-upper)', lower:'var(--c-lower)', digit:'var(--c-digit)', symbol:'var(--c-symbol)' };
+  const el = document.getElementById('composition');
+  el.innerHTML = '';
+  Object.entries(counts).forEach(([cat, n]) => {
+    if (n === 0) return;
+    const seg = document.createElement('div');
+    seg.style.width = (n / key.length * 100) + '%';
+    seg.style.background = colors[cat];
+    el.appendChild(seg);
+  });
+}
+
+function scrambleReveal(el, finalText, done){
+  if (reducedMotion){ el.textContent = finalText; done(); return; }
+  const noise = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+  const totalFrames = 10;
+  let frame = 0;
+  const iv = setInterval(() => {
+    frame++;
+    let out = '';
+    for (let i = 0; i < finalText.length; i++){
+      out += (frame / totalFrames > i / finalText.length)
+        ? finalText[i]
+        : noise[secureRandomInt(noise.length)];
+    }
+    el.textContent = out;
+    if (frame >= totalFrames){ clearInterval(iv); el.textContent = finalText; done(); }
+  }, 35);
+}
+
+async function copyText(text, btn){
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  const original = btn.textContent;
+  btn.textContent = '已複製';
+  setTimeout(() => { btn.textContent = original; }, 1200);
+}
+
+const HASH_ALGOS = [
+  { label: 'SHA-256', id: 'SHA-256' },
+  { label: 'SHA-384', id: 'SHA-384' },
+  { label: 'SHA-512', id: 'SHA-512' },
+  { label: 'SHA-1（不建議用於安全用途）', id: 'SHA-1', legacy: true }
+];
+
+async function hashText(algoId, text){
+  const enc = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest(algoId, enc);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function renderHashList(container, text){
+  container.innerHTML = '';
+  for (const algo of HASH_ALGOS){
+    const hex = await hashText(algo.id, text);
+    const row = document.createElement('div');
+    row.className = 'hash-row';
+    row.innerHTML = `
+      <div class="hash-meta">
+        <span class="algo-badge${algo.legacy ? ' legacy' : ''}">${algo.label}</span>
+        <button class="copy-btn">複製</button>
+      </div>
+      <div class="hash-value mono">${hex}</div>
+    `;
+    row.querySelector('.copy-btn').addEventListener('click', (e) => copyText(hex, e.target));
+    container.appendChild(row);
+  }
+}
+
+// --- wire up UI ---
+const lengthInput = document.getElementById('length');
+const lengthVal = document.getElementById('lengthVal');
+const excludeAmbiguous = document.getElementById('excludeAmbiguous');
+const keyDisplay = document.getElementById('keyDisplay');
+const generateBtn = document.getElementById('generateBtn');
+const copyKeyBtn = document.getElementById('copyKeyBtn');
+const entropyLabel = document.getElementById('entropyLabel');
+const hashList = document.getElementById('hashList');
+
+let currentKey = '';
+
+lengthInput.addEventListener('input', () => { lengthVal.textContent = lengthInput.value; });
+
+async function runGenerate(){
+  const length = parseInt(lengthInput.value, 10);
+  const { key, poolSize } = generateKey(length, excludeAmbiguous.checked);
+  generateBtn.disabled = true;
+  scrambleReveal(keyDisplay, key, async () => {
+    currentKey = key;
+    renderComposition(key);
+    const bits = (length * Math.log2(poolSize)).toFixed(1);
+    entropyLabel.textContent = `字元池 ${poolSize} 種・約 ${bits} bits 熵`;
+    await renderHashList(hashList, key);
+    generateBtn.disabled = false;
+  });
+}
+
+generateBtn.addEventListener('click', runGenerate);
+copyKeyBtn.addEventListener('click', () => copyText(currentKey, copyKeyBtn));
+
+const customText = document.getElementById('customText');
+const hashCustomBtn = document.getElementById('hashCustomBtn');
+const customHashList = document.getElementById('customHashList');
+
+hashCustomBtn.addEventListener('click', () => {
+  const text = customText.value;
+  if (!text){
+    customHashList.innerHTML = '<p class="empty-hint">請先輸入文字。</p>';
+    return;
+  }
+  renderHashList(customHashList, text);
+});
+
+runGenerate();
+</script>
+</body>
+</html>
